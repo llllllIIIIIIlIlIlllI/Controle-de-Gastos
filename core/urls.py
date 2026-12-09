@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.urls import path
 from ControleGastos import views
+from django.contrib.auth import views as auth_views
 """
 URL configuration for core project.
 
@@ -17,13 +18,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
 
 urlpatterns = [
     path('', views.view_teste),
     path('admin/', admin.site.urls),
     path('home/', views.view_teste, name= 'Teste'),
     path('cadastro/', views.view_cadastrar_usuario, name= 'cadastro'),
-    path('login/', views.view_teste, name= 'login')
+    path('login/', auth_views.LoginView.as_view(template_name="login.html"), name= 'login'),
+    path('accounts/profile/', views.view_teste, name= 'profile')
 ]

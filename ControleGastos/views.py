@@ -4,6 +4,7 @@ from django.http import HttpResponse, HttpRequest
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import Perfil
+from .forms import CadastroForm
 # Create your views here.
 
 def view_teste(request):
@@ -11,19 +12,19 @@ def view_teste(request):
 
 def view_cadastrar_usuario(request):
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = CadastroForm(request.POST)
 
         if form.is_valid():
             usuario = form.save()
 
-        Perfil.objects.create(usuario = usuario)
+            Perfil.objects.create(usuario = usuario)
 
-        login(request, usuario)
+            login(request, usuario)
 
-        return redirect("index")
+            return redirect("home")
 
     else:
-        form = UserCreationForm
+        form = CadastroForm
 
     contexto = {
         "form": form
