@@ -1,7 +1,8 @@
 from django.contrib import admin
-from django.urls import path
-from ControleGastos import views
 from django.contrib.auth import views as auth_views
+from django.urls import path
+from django.views.generic import RedirectView
+from ControleGastos import views
 """
 URL configuration for core project.
 
@@ -20,10 +21,11 @@ Including another URLconf
 """
 
 urlpatterns = [
-    path('', views.view_teste),
     path('admin/', admin.site.urls),
-    path('home/', views.view_teste, name= 'Teste'),
-    path('cadastro/', views.view_cadastrar_usuario, name= 'cadastro'),
-    path('login/', auth_views.LoginView.as_view(template_name="login.html"), name= 'login'),
-    path('accounts/profile/', views.view_teste, name= 'profile')
+    path('', RedirectView.as_view(pattern_name='home')),
+    path('home/', views.view_home, name='home'),
+    path('cadastro/', views.view_cadastrar_usuario, name='cadastro'),
+    path('login/', auth_views.LoginView.as_view(template_name="login.html"), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+
 ]
