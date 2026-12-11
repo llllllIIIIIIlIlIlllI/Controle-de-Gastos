@@ -50,17 +50,17 @@ def view_home(request):
         "labels": list(gastos_por_categoria.keys()),
         "valores": [float(v) for v in gastos_por_categoria.values()],
     }
-    return render(request, 'home.html', contexto)
+    return render(request, 'base.html', contexto)
 
 
 @login_required
 def view_exibir_transacoes(request):
     pesquisa = request.GET.get("search", "")
 
-    transacoes = Transacao.objects.all()
+    transacoes = Transacao.objects.filter(usuario=request.user)
 
     if pesquisa:
-        transacoes = transacoes.filter(descricao__itcontains = pesquisa)
+        transacoes = transacoes.filter(descricao__icontains = pesquisa)
 
     return render (request, 'transacoes.html', {'transacoes': transacoes})
 
@@ -113,7 +113,7 @@ def view_transacoes_remover(request: HttpRequest, id_transacao):
 def view_exibir_categorias(request):
     pesquisa = request.GET.get("search", "")
 
-    categorias = Categoria.objects.all()
+    categorias = Categoria.objects.filter(usuario=request.user)
 
     if pesquisa:
         categorias = categorias.filter(ds_categoria__icontains = pesquisa)

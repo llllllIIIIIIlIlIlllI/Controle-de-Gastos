@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Transações | Controle de Gastos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/transacoes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container container-transacoes">
+
+    <div class="cabecalho-transacoes">
+
+        <h2>Minhas Transações</h2>
+
+        <p>
+            Acompanhe todas as suas receitas e despesas.
+        </p>
+
+    </div>
+
+    <form method="GET" class="form-pesquisa">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Pesquisar por descrição..."
+                value="{{ request.GET.search|default:'' }}"
+            >
+
+            <button type="submit" class="btn btn-roxo">
+                Pesquisar
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive tabela-container">
+
+        <table class="table tabela-transacoes">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Data</th>
+                    <th>Remover</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for transacao in transacoes %}
+
+                <tr>
+
+                    <td>{{ transacao.id_transacao }}</td>
+
+                    <td>{{ transacao.descricao }}</td>
+
+                    <td>{{ transacao.categoria }}</td>
+
+                    <td>
+
+                        {% if transacao.tipo == "receita" %}
+
+                            <span class="badge-receita">
+                                {{ transacao.get_tipo_display }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge-despesa">
+                                {{ transacao.get_tipo_display }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="valor-transacao">
+                        R$ {{ transacao.valor|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {{ transacao.data|date:"d/m/Y" }}
+                    </td>
+
+                    <td><a href="{% url 'transacoes/remover' transacao.id_transacao %}"></a></td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="sem-transacoes">
+                        Nenhuma transação encontrada.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

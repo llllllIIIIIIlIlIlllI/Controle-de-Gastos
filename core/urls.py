@@ -27,5 +27,9 @@ urlpatterns = [
     path('cadastro/', views.view_cadastrar_usuario, name='cadastro'),
     path('login/', auth_views.LoginView.as_view(template_name="login.html"), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('transacoes/', views.view_exibir_transacoes, name= 'transacoes'),
+    path('categorias/', views.view_exibir_categorias, name= 'categorias'),
+    path('categorias/remover/<int:id_categoria>', views.view_categorias_remover, name='categoria/remover'),
+    path('transacoes/remover/<int:id_transacao>', views.view_transacoes_remover, name='transacoes/remover')
 
 ]

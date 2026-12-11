@@ -1,0 +1,134 @@
+
+.container-transacoes {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+}
+
+.cabecalho-transacoes h2 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.cabecalho-transacoes p {
+    color: rgba(243, 232, 255, 0.7);
+}
+
+.form-pesquisa {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-pesquisa input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 0.7rem 1rem;
+}
+
+.form-pesquisa input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-pesquisa input:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #a855f7;
+    box-shadow: 0 0 0 0.2rem rgba(168, 85, 247, 0.25);
+    color: #ffffff;
+}
+
+.btn-roxo {
+    background-color: #7e22ce;
+    border: 1px solid #9333ea;
+    color: #ffffff;
+    padding: 0.7rem 1rem;
+    transition: 0.2s;
+}
+
+.btn-roxo:hover {
+    background-color: #6b21a8;
+    border-color: #7e22ce;
+    color: #ffffff;
+}
+
+.tabela-container {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    padding: 1rem;
+    backdrop-filter: blur(12px);
+}
+
+.tabela-transacoes {
+    margin-bottom: 0;
+    color: #f3e8ff;
+    vertical-align: middle;
+}
+
+.tabela-transacoes thead th {
+    background-color: rgba(126, 34, 206, 0.3);
+    color: #e9d5ff;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+    padding: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-transacoes tbody td {
+    background-color: transparent;
+    color: #f3e8ff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem;
+}
+
+.tabela-transacoes tbody tr:hover td {
+    background-color: rgba(168, 85, 247, 0.12);
+}
+
+.tabela-transacoes tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.valor-transacao {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-receita {
+    background-color: rgba(22, 163, 74, 0.2);
+    color: #86efac;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.5rem;
+}
+
+.badge-despesa {
+    background-color: rgba(220, 38, 38, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.5rem;
+}
+
+.sem-transacoes {
+    text-align: center;
+    color: rgba(243, 232, 255, 0.6) !important;
+    padding: 2rem !important;
+}
+
+@media (max-width: 768px) {
+
+    .container-transacoes {
+        padding-top: 1.5rem;
+    }
+
+    .tabela-container {
+        padding: 0.5rem;
+    }
+
+    .tabela-transacoes thead th,
+    .tabela-transacoes tbody td {
+        padding: 0.7rem;
+    }
+
+}

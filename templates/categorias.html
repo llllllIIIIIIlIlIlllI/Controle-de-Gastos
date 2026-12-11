@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Transações | Controle de Gastos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/transacoes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container container-transacoes">
+
+    <div class="cabecalho-transacoes">
+
+        <h2>Minhas Categorias</h2>
+
+        <p>
+            Acompanhe todas as suas categorias.
+        </p>
+
+    </div>
+
+    <form method="GET" class="form-pesquisa">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Pesquisar por descrição..."
+                value="{{ request.GET.search|default:'' }}"
+            >
+
+            <button type="submit" class="btn btn-roxo">
+                Pesquisar
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive tabela-container">
+
+        <table class="table tabela-transacoes">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Descrição</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for categoria in categorias %}
+
+                <tr>
+
+                    <td>{{ transacao.id_categoria }}</td>
+                    <td>{{ cateogria.ds_categoria }}</td>
+                    <td><a href="{% url 'categoria/remover'}"></a></td>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
