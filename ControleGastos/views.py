@@ -67,20 +67,20 @@ def view_exibir_transacoes(request):
 @login_required
 def view_transacoes_adicionar(request: HttpRequest):
     if request.method == "POST":
-        form = TransacaoForm(request.POST)
+        form = TransacaoForm(request.POST, user=request.user)
         if form.is_valid():
             transacao = form.save(commit=False)
             transacao.usuario = request.user
             transacao.save()
             return redirect("transacoes")
     else:
-        form = TransacaoForm()
+        form = TransacaoForm(user=request.user)
 
     contexto = {
         "form": form,
         "titulo": "Nova transação",
     }
-    return render(request, 'transacao_form.html', contexto)
+    return render(request, 'transacao_add.html', contexto)
 
 
 @login_required
@@ -90,7 +90,9 @@ def view_transacoes_editar(request: HttpRequest, id_transacao):
     if request.method == "POST":
         form = TransacaoForm(request.POST, instance=transacao)
         if form.is_valid():
-            form.save()
+            transcao = form.save(commit=False)
+            transcao.usuario = request.user
+            transacao.save()
             return redirect("transacoes")
     else:
         form = TransacaoForm(instance=transacao)
@@ -99,7 +101,7 @@ def view_transacoes_editar(request: HttpRequest, id_transacao):
         "form": form,
         "titulo": "Editar transação",
     }
-    return render(request, 'transacao_form.html', contexto)
+    return render(request, 'transacao_editar.html', contexto)
 
 
 @login_required
@@ -138,7 +140,7 @@ def view_categorias_adicionar(request: HttpRequest):
         "form": form,
         "titulo": "Nova categoria",
     }
-    return render(request, 'transacao_form.html', contexto)
+    return render(request, 'categoria_add.html', contexto)
 
 @login_required
 def view_categorias_remover(request: HttpRequest, id_categoria):
@@ -146,3 +148,23 @@ def view_categorias_remover(request: HttpRequest, id_categoria):
     categoria.delete()
 
     return redirect('categorias')
+
+@login_required
+def view_categorias_editar(request: HttpRequest, id_categoria):
+    categoria = get_object_or_404(Categoria, id_categoria=id_categoria, usuario=request.user)
+
+    if request.method == "POST":
+        form = TransacaoForm(request.POST, instance=categoria)
+        if form.is_valid():
+            categoria = form.save(commit=False)
+            categoria.usuario = request.user
+            categoria.save()
+            return redirect("transacoes")
+    else:
+        form = TransacaoForm(instance=categoria)
+
+    contexto = {
+        "form": form,
+        "titulo": "Editar categoria",
+    }
+    return render(request, 'categoria_editar.html', contexto)

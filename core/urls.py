@@ -29,7 +29,11 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('transacoes/', views.view_exibir_transacoes, name= 'transacoes'),
     path('categorias/', views.view_exibir_categorias, name= 'categorias'),
-    path('categorias/remover/<int:id_categoria>', views.view_categorias_remover, name='categoria/remover'),
-    path('transacoes/remover/<int:id_transacao>', views.view_transacoes_remover, name='transacoes/remover')
+    path('categorias/remover/<int:id_categoria>', views.view_categorias_remover, name='categorias/remover'),
+    path('transacoes/remover/<int:id_transacao>', views.view_transacoes_remover, name='transacoes/remover'),
+    path('categorias/adicionar/', views.view_categorias_adicionar, name= 'categorias/adicionar'),
+    path('transacoes/adicionar/', views.view_transacoes_adicionar, name='transacoes/adicionar'),
+    path('transacoes/editar/<int:id_transacao>', views.view_transacoes_editar, name='transacoes/editar'),
+    path('categorias/editar/<int:id_categoria>', views.view_categorias_editar, name='categorias/editar'),
 
 ]

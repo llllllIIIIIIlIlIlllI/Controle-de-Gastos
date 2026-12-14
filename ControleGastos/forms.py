@@ -41,6 +41,12 @@ class TransacaoForm(forms.ModelForm):
 
         return valor
 
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop("user", None)
+        super().__init__(*args, **kwargs)
+        if user is not None:
+            self.fields["categoria"].queryset = Categoria.objects.filter(usuario=user)
+
 
 class CategoriaForm(forms.ModelForm):
 

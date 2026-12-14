@@ -1,0 +1,137 @@
+.container-transacao-form {
+    max-width: 640px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.cabecalho-form h2 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.cabecalho-form p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0;
+}
+
+.card-formulario {
+    padding: 1.75rem;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+}
+
+.form-django label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.form-django input,
+.form-django select,
+.form-django textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.5rem;
+    transition: 0.2s;
+}
+
+.form-django select option {
+    background-color: #141414;
+    color: #ffffff;
+}
+
+.form-django input::placeholder,
+.form-django textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.form-django input:focus,
+.form-django select:focus,
+.form-django textarea:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.form-django .helptext {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-django ul.errorlist {
+    list-style: none;
+    padding: 0.5rem 0.75rem;
+    margin: 0.45rem 0 0 0;
+    font-size: 0.875rem;
+    color: #fca5a5;
+    background-color: rgba(220, 38, 38, 0.2);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 0.5rem;
+}
+
+.acoes-form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-acao-primaria,
+.btn-acao-secundaria {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.btn-acao-primaria {
+    background-color: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.btn-acao-primaria:hover {
+    background-color: #333333;
+    border-color: rgba(255, 255, 255, 0.38);
+    color: #ffffff;
+}
+
+.btn-acao-secundaria {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.btn-acao-secundaria:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .card-formulario {
+        padding: 1.2rem;
+    }
+
+    .acoes-form {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+}

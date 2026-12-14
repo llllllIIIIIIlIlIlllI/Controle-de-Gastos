@@ -14,7 +14,7 @@ class Perfil(models.Model):
 class Categoria(models.Model):
     id_categoria = models.AutoField(primary_key=True, unique=True, verbose_name="Id da categoria")
     ds_categoria = models.CharField(max_length=50, verbose_name="Categoria")
-    usuario = models.ForeignKey(User, on_delete=models.CASCADE, null= True)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.ds_categoria

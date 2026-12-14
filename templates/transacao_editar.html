@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titulo|default:"Editar transação" }} - Controle de Gastos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/transacao_editar.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-transacao-form">
+
+    <div class="cabecalho-form mb-4">
+        <h2>{{ titulo|default:"Editar transação" }}</h2>
+        <p>Edite uma receita ou despesa na sua conta.</p>
+    </div>
+
+    <div class="card-formulario">
+
+        <form method="post" class="form-django" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <ul class="errorlist">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="campo-form mb-3">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="helptext">{{ field.help_text|safe }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="acoes-form mt-4">
+                <a href="{% url 'transacoes' %}" class="btn-acao-secundaria">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn-acao-primaria">
+                    Salvar alterações
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

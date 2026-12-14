@@ -8,7 +8,6 @@
 {% endblock %}
 
 {% block content %}
-
 <div class="container container-transacoes">
 
     <div class="cabecalho-transacoes">
@@ -23,7 +22,8 @@
 
     <form method="GET" class="form-pesquisa">
 
-        <div class="input-group">
+        <div class="form-pesquisa-container">
+
 
             <input
                 type="text"
@@ -36,6 +36,8 @@
             <button type="submit" class="btn btn-roxo">
                 Pesquisar
             </button>
+
+            <a class="btn btn-desgraca" href="{% url 'transacoes/adicionar' %}">Adicionar transação</a>
 
         </div>
 
@@ -55,6 +57,7 @@
                     <th>Valor</th>
                     <th>Data</th>
                     <th>Remover</th>
+                    <th>Editar</th>
                 </tr>
 
             </thead>
@@ -97,7 +100,13 @@
                         {{ transacao.data|date:"d/m/Y" }}
                     </td>
 
-                    <td><a href="{% url 'transacoes/remover' transacao.id_transacao %}"></a></td>
+                    <td><a class="btn btn-danger"
+                        href="{% url 'transacoes/remover' transacao.id_transacao %}">Remover</a>
+                    </td>
+
+                    <td><a class= "btn btn-primary"
+                        href="{% url 'transacoes/editar' transacao.id_transacao %}">Editar</a>
+                    </td>
 
                 </tr>
 

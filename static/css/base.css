@@ -3,12 +3,7 @@
 ================================= */
 
 .bg-roxo-gradiente {
-    background-color: #160826;
-
-    background-image:
-        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.35), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(109, 40, 217, 0.4), transparent 50%),
-        linear-gradient(135deg, #160826 0%, #2e1065 55%, #4c1d95 100%);
+    background-color: #000000;
 
     background-attachment: fixed;
     min-height: 100vh;
@@ -21,24 +16,24 @@
 ================================= */
 
 .navbar-roxa {
-    background-color: rgba(22, 8, 38, 0.75);
+    background-color: #0f0f0f;
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
     padding: 1rem 0;
 }
 
 .navbar-roxa .navbar-brand {
-    color: #ffffff;
+    color: hsla(0, 0%, 100%, 0.749);
     font-weight: 700;
     font-size: 1.25rem;
 }
 
 .navbar-roxa .navbar-brand:hover {
-    color: #d8b4fe;
+    color: #ffffff;
 }
 
 .navbar-roxa .nav-link {
-    color: rgba(243, 232, 255, 0.75);
+    color: rgba(255, 255, 255, 0.75);
     margin-left: 0.5rem;
     transition: 0.2s;
 }
@@ -52,7 +47,7 @@
 }
 
 .navbar-roxa .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.2rem rgba(168, 85, 247, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
 }
 
 .navbar-roxa .navbar-toggler-icon {
@@ -70,7 +65,7 @@
 }
 
 .dashboard-header p {
-    color: rgba(243, 232, 255, 0.7);
+    color: rgba(255, 255, 255, 0.7);
 }
 
 
@@ -97,7 +92,7 @@
 }
 
 .card-financeiro span {
-    color: rgba(243, 232, 255, 0.7);
+    color: #ffffff;
     font-size: 0.95rem;
 }
 
@@ -144,24 +139,6 @@
     margin-bottom: 1.5rem;
 }
 
-
-/* =================================
-   GRÁFICO
-================================= */
-
-.grafico-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-}
-
-.mensagem-vazia {
-    color: rgba(243, 232, 255, 0.6) !important;
-    text-align: center;
-    padding: 1.5rem !important;
-}
-
-
 /* =================================
    RESUMO FINANCEIRO
 ================================= */
@@ -177,7 +154,7 @@
 }
 
 .resumo-item span {
-    color: rgba(243, 232, 255, 0.7);
+    color: #ffffffff;
 }
 
 .resumo-item strong {
@@ -199,10 +176,10 @@
 }
 
 .tabela-dashboard thead th {
-    background-color: rgba(126, 34, 206, 0.3);
-    color: #e9d5ff;
+    background-color: #0f0f0f;
+    color: #ffffff;
 
-    border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+    border-bottom: 1px solid #333333;
 
     padding: 1rem;
     white-space: nowrap;
@@ -210,15 +187,15 @@
 
 .tabela-dashboard tbody td {
     background-color: transparent;
-    color: #f3e8ff;
+    color: #ffffff;
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #ffffff40;
 
     padding: 1rem;
 }
 
 .tabela-dashboard tbody tr:hover td {
-    background-color: rgba(168, 85, 247, 0.12);
+    background-color: #333333;
 }
 
 .tabela-dashboard tbody tr:last-child td {

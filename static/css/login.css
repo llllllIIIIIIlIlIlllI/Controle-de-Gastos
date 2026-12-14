@@ -1,10 +1,8 @@
 .bg-roxo-gradiente {
-    background-color: #160826;
-    background-image:
-        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.35), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(109, 40, 217, 0.4), transparent 50%),
-        linear-gradient(135deg, #160826 0%, #2e1065 55%, #4c1d95 100%);
+    background-color: #000000;
     background-attachment: fixed;
+    min-height: 100vh;
+    color: #ffffff;
 }
 
 .form-django p {
@@ -15,7 +13,7 @@
     display: block;
     margin-bottom: 0.35rem;
     font-weight: 500;
-    color: #f3e8ff;
+    color: #ffffff;
 }
 
 .form-django input,
@@ -27,8 +25,9 @@
     font-size: 1rem;
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 0.5rem;
+    transition: 0.2s;
 }
 
 .form-django input:focus,
@@ -36,8 +35,8 @@
 .form-django textarea:focus {
     outline: none;
     background-color: rgba(255, 255, 255, 0.12);
-    border-color: #a855f7;
-    box-shadow: 0 0 0 0.2rem rgba(168, 85, 247, 0.25);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.12);
 }
 
 .form-django .helptext {
@@ -52,20 +51,21 @@
     padding: 0.5rem 0.75rem;
     margin: 0 0 0.75rem 0;
     font-size: 0.875rem;
-    color: #fecaca;
+    color: #fca5a5;
     background-color: rgba(220, 38, 38, 0.2);
-    border: 1px solid rgba(248, 113, 113, 0.4);
+    border: 1px solid rgba(248, 113, 113, 0.35);
     border-radius: 0.5rem;
 }
 
 .btn-roxo {
-    background-color: #7e22ce;
-    border-color: #9333ea;
+    background-color: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #ffffff;
+    transition: 0.2s;
 }
 
 .btn-roxo:hover {
-    background-color: #6b21a8;
-    border-color: #7e22ce;
+    background-color: #333333;
+    border-color: rgba(255, 255, 255, 0.28);
     color: #ffffff;
 }

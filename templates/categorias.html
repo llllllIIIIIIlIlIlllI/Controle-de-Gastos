@@ -1,14 +1,13 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Transações | Controle de Gastos{% endblock %}
+{% block title %}Categorias | Controle de Gastos{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/transacoes.css' %}">
+<link rel="stylesheet" href="{% static 'css/categorias.css' %}">
 {% endblock %}
 
 {% block content %}
-
 <div class="container container-transacoes">
 
     <div class="cabecalho-transacoes">
@@ -23,7 +22,8 @@
 
     <form method="GET" class="form-pesquisa">
 
-        <div class="input-group">
+        <div class="form-pesquisa-container">
+
 
             <input
                 type="text"
@@ -36,6 +36,8 @@
             <button type="submit" class="btn btn-roxo">
                 Pesquisar
             </button>
+
+            <a class="btn btn-desgraca" href="{% url 'categorias/adicionar' %}">Adicionar categoria</a>
 
         </div>
 
@@ -50,6 +52,8 @@
                 <tr>
                     <th>ID</th>
                     <th>Descrição</th>
+                    <th>Remover</th>
+                    <th>Editar</th>
                 </tr>
 
             </thead>
@@ -60,9 +64,31 @@
 
                 <tr>
 
-                    <td>{{ transacao.id_categoria }}</td>
-                    <td>{{ cateogria.ds_categoria }}</td>
-                    <td><a href="{% url 'categoria/remover'}"></a></td>
+                    <td>{{ categoria.id_categoria }}</td>
+
+                    <td>{{ categoria.ds_categoria }}</td>
+
+
+                    <td><a class="btn btn-danger"
+                        href="{% url 'categorias/remover' categoria.id_categoria %}">Remover</a>
+                    </td>
+
+                    <td><a class= "btn btn-primary"
+                        href="{% url 'categorias/editar' categoria.id_categoria %}">Editar</a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="sem-transacoes">
+                        Nenhuma categoria encontrada.
+                    </td>
+
+                </tr>
+
                 {% endfor %}
 
             </tbody>
