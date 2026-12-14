@@ -37,7 +37,7 @@
                 Pesquisar
             </button>
 
-            <a class="btn btn-desgraca" href="{% url 'transacoes/adicionar' %}">Adicionar transação</a>
+            <a class="btn btn-desgraca" href="{% url 'transacao_adicionar' %}">Adicionar transação</a>
 
         </div>
 
@@ -100,12 +100,15 @@
                         {{ transacao.data|date:"d/m/Y" }}
                     </td>
 
-                    <td><a class="btn btn-danger"
-                        href="{% url 'transacoes/remover' transacao.id_transacao %}">Remover</a>
+                    <td>
+                        <form method="post" action="{% url 'transacao_remover' transacao.id_transacao %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remover</button>
+                        </form>
                     </td>
 
                     <td><a class= "btn btn-primary"
-                        href="{% url 'transacoes/editar' transacao.id_transacao %}">Editar</a>
+                        href="{% url 'transacao_editar' transacao.id_transacao %}">Editar</a>
                     </td>
 
                 </tr>

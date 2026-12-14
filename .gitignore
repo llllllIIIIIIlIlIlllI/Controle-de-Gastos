@@ -1,0 +1,29 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Configuração local
+.env
+.env.*
+core/settings.py
+
+# Banco de dados local
+db.sqlite3
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Cobertura e testes
+.coverage
+htmlcov/
+.pytest_cache/

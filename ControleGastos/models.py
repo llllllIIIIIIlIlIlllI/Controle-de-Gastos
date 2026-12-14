@@ -4,6 +4,8 @@ from django.utils import timezone
 
 
 class Perfil(models.Model):
+    """Armazena dados financeiros associados ao usuário."""
+
     usuario = models.OneToOneField(User, on_delete=models.CASCADE)
     saldo = models.DecimalField(max_digits=12, decimal_places=2, default=0.00)
 
@@ -12,6 +14,8 @@ class Perfil(models.Model):
 
 
 class Categoria(models.Model):
+    """Representa uma categoria financeira do usuário."""
+
     id_categoria = models.AutoField(primary_key=True, unique=True, verbose_name="Id da categoria")
     ds_categoria = models.CharField(max_length=50, verbose_name="Categoria")
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -21,6 +25,8 @@ class Categoria(models.Model):
 
 
 class Transacao(models.Model):
+    """Representa uma receita ou despesa vinculada a uma categoria."""
+
     TIPOS = [
         ("receita", "Receita"),
         ("despesa", "Despesa"),

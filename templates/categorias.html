@@ -37,7 +37,7 @@
                 Pesquisar
             </button>
 
-            <a class="btn btn-desgraca" href="{% url 'categorias/adicionar' %}">Adicionar categoria</a>
+            <a class="btn btn-desgraca" href="{% url 'categoria_adicionar' %}">Adicionar categoria</a>
 
         </div>
 
@@ -69,12 +69,15 @@
                     <td>{{ categoria.ds_categoria }}</td>
 
 
-                    <td><a class="btn btn-danger"
-                        href="{% url 'categorias/remover' categoria.id_categoria %}">Remover</a>
+                    <td>
+                        <form method="post" action="{% url 'categoria_remover' categoria.id_categoria %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remover</button>
+                        </form>
                     </td>
 
                     <td><a class= "btn btn-primary"
-                        href="{% url 'categorias/editar' categoria.id_categoria %}">Editar</a>
+                        href="{% url 'categoria_editar' categoria.id_categoria %}">Editar</a>
                     </td>
 
                 </tr>
