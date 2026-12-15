@@ -6,7 +6,6 @@ env/
 # Configuração local
 .env
 .env.*
-core/settings.py
 
 # Banco de dados local
 db.sqlite3
